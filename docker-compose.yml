@@ -1,0 +1,39 @@
+version: "3.8"
+
+services:
+  # Local Supabase stack
+  supabase-db:
+    image: supabase/postgres:15.1.0.117
+    container_name: twahir-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: your-super-secret-password
+      POSTGRES_DB: postgres
+    volumes:
+      - twahir-db-data:/var/lib/postgresql/data
+      - ./supabase/migrations:/docker-entrypoint-initdb.d
+    restart: unless-stopped
+
+  supabase-studio:
+    image: supabase/studio:20240422-5cf8f30
+    container_name: twahir-studio
+    ports:
+      - "3001:3000"
+    environment:
+      SUPABASE_URL: http://supabase-kong:8000
+      STUDIO_PG_META_URL: http://supabase-meta:8080
+    restart: unless-stopped
+
+volumes:
+  twahir-db-data:
+
+# ──────────────────────────────────────────────────────────────
+# Usage:
+#   docker-compose up -d        → start local Supabase
+#   docker-compose down         → stop
+#   docker-compose logs -f      → view logs
+#
+# Alternatively, use the hosted Supabase free tier at:
+#   https://supabase.com
+# ──────────────────────────────────────────────────────────────
