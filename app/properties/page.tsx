@@ -283,31 +283,14 @@ export default async function PropertiesPage({
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
                   {properties.map((property) => (
                     <PropertyCard
-                      key={property.id}
-                      property={{
-                        ...property,
-                        location: property.location as any,
-                        images: property.images as any
-                      }}
-                      isFavorite={userFavorites.includes(property.id)}
-                      onFavoriteToggle={async (e) => {
-                        e.preventDefault();
-                        if (!dbUser) {
-                          alert("Please log in to save favorites");
-                          return;
-                        }
-                        const isFav = userFavorites.includes(property.id);
-                        const method = isFav ? "DELETE" : "POST";
-                        const res = await fetch("/api/v1/favorites", {
-                          method,
-                          headers: { "Content-Type": "application/json" },
-                          body: JSON.stringify({ property_id: property.id }),
-                        });
-                        if (res.ok) {
-                          window.location.reload();
-                        }
-                      }}
-                    />
+  key={property.id}
+  property={{
+    ...property,
+    location: property.location as any,
+    images: property.images as any,
+  }}
+  isFavorite={userFavorites.includes(property.id)}
+/>
                   ))}
                 </div>
               ) : (
