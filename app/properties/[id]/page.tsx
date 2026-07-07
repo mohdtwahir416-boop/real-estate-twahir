@@ -18,7 +18,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
   const { data: property, error } = await supabase
     .from("properties")
     .select(`
-      id, title, description, property_type, listing_type, price, status,
+      id, agent_id, title, description, property_type, listing_type, price, status,
       bedrooms, bathrooms, area_sqft, furnishing, amenities, year_built, floor_number, total_floors, parking_spaces, created_at,
       location:locations(city, state, country, pincode, latitude, longitude),
       images:property_images(id, image_url, is_primary, display_order),
@@ -57,7 +57,8 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
     isFavorite = !!fav;
   }
 
-  const agentUser = property.agent?.user as any;
+  const agent = property.agent as any;
+  const agentUser = agent?.user as any;
   const location = property.location as any;
 
   return (
@@ -144,7 +145,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
                 <div className="card p-6 bg-white space-y-4">
                   <h2 className="text-lg font-heading font-600 text-gray-900 border-b border-gray-100 pb-3">Amenities</h2>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {property.amenities.map((amenity) => (
+                    {property.amenities.map((amenity: string) => (
                       <div key={amenity} className="flex items-center gap-2 text-sm text-gray-700 bg-gray-50 p-2.5 rounded-lg border border-gray-100">
                         <div className="w-2 h-2 rounded-full bg-accent-500 shrink-0" />
                         <span>{amenity}</span>
@@ -178,7 +179,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
             {/* 2. Right: Agent Contact / Action Sidebar */}
             <div className="space-y-6">
               {/* Agent profile card */}
-              {property.agent && (
+              {agent && (
                 <div className="card p-6 bg-white border border-gray-200">
                   <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-4">Listed By Agent</h3>
                   <div className="flex items-center gap-4 mb-4">
@@ -193,14 +194,14 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
                       <h4 className="font-heading font-600 text-gray-900 text-base">{agentUser?.full_name}</h4>
                       <p className="text-xs text-gray-400 flex items-center gap-1 mt-0.5">
                         <Award className="w-3.5 h-3.5 text-accent-500" />
-                        {property.agent.experience_years} Years Experience
+                        {agent.experience_years} Years Experience
                       </p>
                     </div>
                   </div>
 
-                  {property.agent.bio && (
+                  {agent.bio && (
                     <p className="text-xs text-gray-500 leading-relaxed italic bg-gray-50 p-3 rounded-lg border border-gray-100 mb-4">
-                      &ldquo;{property.agent.bio}&rdquo;
+                      &ldquo;{agent.bio}&rdquo;
                     </p>
                   )}
 
