@@ -3,6 +3,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PropertyCard from "@/components/property/PropertyCard";
 import { createClient } from "@/lib/supabase/server";
+import { cn } from "@/lib/utils";
 import { Search, MapPin, SlidersHorizontal, Grid, Map } from "lucide-react";
 
 export const metadata = {
