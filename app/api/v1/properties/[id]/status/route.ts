@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { sendPropertyApprovedEmail } from "@/lib/email";
 
 // PATCH /api/v1/properties/[id]/status - update listing status (approve, sell, rent)
 export async function PATCH(request: Request, { params }: { params: Promise<{ id: string }> }) {
@@ -40,7 +41,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     // Verify ownership and check status
     const { data: property, error: fetchError } = await supabase
       .from("properties")
-      .select("agent_id, status")
+      .select("agent_id, status, title")
       .eq("id", id)
       .single();
 
@@ -57,12 +58,18 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
         .single();
 
       if (!agentProfile || property.agent_id !== agentProfile.id) {
-        return NextResponse.json({ error: "Forbidden. You can only manage your own properties" }, { status: 403 });
+        return NextResponse.json(
+          { error: "Forbidden. You can only manage your own properties" },
+          { status: 403 }
+        );
       }
 
-      // Agents cannot self-approve listings to "available" if they are currently "pending"
+      // Agents cannot self-approve listings to "available" if currently "pending"
       if (property.status === "pending" && status === "available") {
-        return NextResponse.json({ error: "Forbidden. Pending listings require Admin approval" }, { status: 403 });
+        return NextResponse.json(
+          { error: "Forbidden. Pending listings require Admin approval" },
+          { status: 403 }
+        );
       }
     }
 
@@ -75,19 +82,22 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       .single();
 
     if (updateError) {
-      return NextResponse.json({ error: "Failed to update property status: " + updateError.message }, { status: 500 });
+      return NextResponse.json(
+        { error: "Failed to update property status: " + updateError.message },
+        { status: 500 }
+      );
     }
 
-    // Send a notification if listing was approved by admin
+    // ── Approval flow: notify agent via DB notification + email ──────────────
     if (profile.role === "admin" && status === "available" && property.status === "pending") {
-      // Find the agent's user ID associated with the property
       const { data: agentUser } = await supabase
         .from("agent_profiles")
-        .select("user_id")
+        .select("user_id, user:users(full_name, email)")
         .eq("id", property.agent_id)
         .single();
 
       if (agentUser) {
+        // In-DB notification
         await supabase.from("notifications").insert({
           user_id: agentUser.user_id,
           title: "Listing Approved",
@@ -95,6 +105,19 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
           type: "approval",
           link: `/properties/${id}`,
         });
+
+        // Email notification (fire-and-forget)
+        const agentUserData = agentUser.user as any;
+        if (agentUserData?.email) {
+          sendPropertyApprovedEmail({
+            agentEmail: agentUserData.email,
+            agentName: agentUserData.full_name || "Agent",
+            propertyTitle: updatedProperty.title,
+            propertyId: id,
+          }).catch(() => {
+            // Already logged inside sendPropertyApprovedEmail
+          });
+        }
       }
     }
 

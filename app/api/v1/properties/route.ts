@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { sanitizeShort, sanitizeText } from "@/lib/sanitize";
 
 // GET /api/v1/properties - public listing with filters and pagination
 export async function GET(request: Request) {
@@ -167,28 +168,26 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
-    const {
-      title,
-      description,
-      property_type,
-      listing_type,
-      price,
-      bedrooms,
-      bathrooms,
-      area_sqft,
-      furnishing,
-      amenities,
-      year_built,
-      floor_number,
-      total_floors,
-      parking_spaces,
-      city,
-      state,
-      country,
-      pincode,
-      latitude,
-      longitude,
-    } = body;
+    const title = sanitizeShort(body.title);
+    const description = sanitizeText(body.description, 5000);
+    const property_type = body.property_type;
+    const listing_type = body.listing_type;
+    const price = body.price;
+    const bedrooms = body.bedrooms;
+    const bathrooms = body.bathrooms;
+    const area_sqft = body.area_sqft;
+    const furnishing = body.furnishing;
+    const amenities = body.amenities;
+    const year_built = body.year_built;
+    const floor_number = body.floor_number;
+    const total_floors = body.total_floors;
+    const parking_spaces = body.parking_spaces;
+    const city = sanitizeShort(body.city);
+    const state = sanitizeShort(body.state);
+    const country = sanitizeShort(body.country);
+    const pincode = sanitizeShort(body.pincode, 20);
+    const latitude = body.latitude;
+    const longitude = body.longitude;
 
     if (!title || !property_type || !listing_type || !price || !city || !state) {
       return NextResponse.json(

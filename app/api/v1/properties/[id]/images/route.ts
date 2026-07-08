@@ -46,7 +46,10 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
         .single();
 
       if (!agentProfile || property.agent_id !== agentProfile.id) {
-        return NextResponse.json({ error: "Forbidden. You can only add images to your own properties" }, { status: 403 });
+        return NextResponse.json(
+          { error: "Forbidden. You can only add images to your own properties" },
+          { status: 403 }
+        );
       }
     }
 
@@ -89,7 +92,8 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   }
 }
 
-// DELETE /api/v1/properties/[id]/images - remove image from property
+// DELETE /api/v1/properties/[id]/images?image_id=xxx - remove image from property
+// Also deletes from Cloudinary if cloudinary_id is present (fixes orphaned storage leak)
 export async function DELETE(request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const { id } = await params;
@@ -141,11 +145,46 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
         .single();
 
       if (!agentProfile || property.agent_id !== agentProfile.id) {
-        return NextResponse.json({ error: "Forbidden. You can only delete images from your own properties" }, { status: 403 });
+        return NextResponse.json(
+          { error: "Forbidden. You can only delete images from your own properties" },
+          { status: 403 }
+        );
       }
     }
 
-    // Perform deletion from database (does not delete from Cloudinary in this Lean v1 version directly, but cleans up ref)
+    // Fetch image record to get cloudinary_id before deleting
+    const { data: imageRecord } = await supabase
+      .from("property_images")
+      .select("id, cloudinary_id")
+      .eq("id", imageId)
+      .eq("property_id", id)
+      .single();
+
+    if (!imageRecord) {
+      return NextResponse.json({ error: "Image not found" }, { status: 404 });
+    }
+
+    // ── Delete from Cloudinary if configured and cloudinary_id present ────────
+    const cloudName = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
+    const apiKey = process.env.CLOUDINARY_API_KEY;
+    const apiSecret = process.env.CLOUDINARY_API_SECRET;
+
+    const isCloudinaryConfigured =
+      cloudName && cloudName !== "your-cloud-name" &&
+      apiKey && apiKey !== "your-cloudinary-api-key" &&
+      apiSecret && apiSecret !== "your-cloudinary-api-secret";
+
+    if (isCloudinaryConfigured && imageRecord.cloudinary_id) {
+      try {
+        const cloudinary = (await import("@/lib/cloudinary")).default;
+        await cloudinary.uploader.destroy(imageRecord.cloudinary_id);
+      } catch (cloudinaryErr) {
+        // Log but do not fail the request — DB deletion should still proceed
+        console.error("Failed to delete image from Cloudinary:", cloudinaryErr);
+      }
+    }
+
+    // Delete from DB
     const { error: deleteError } = await supabase
       .from("property_images")
       .delete()
@@ -156,7 +195,7 @@ export async function DELETE(request: Request, { params }: { params: Promise<{ i
       return NextResponse.json({ error: "Failed to delete image: " + deleteError.message }, { status: 500 });
     }
 
-    return NextResponse.json({ message: "Image removed from property" });
+    return NextResponse.json({ message: "Image deleted successfully" });
   } catch (error: any) {
     return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }

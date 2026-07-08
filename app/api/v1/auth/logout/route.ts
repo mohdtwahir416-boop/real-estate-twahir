@@ -1,6 +1,9 @@
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
+// POST /api/v1/auth/logout
+// Returns JSON 200 so client-side callers (router.push) work correctly.
+// A redirect response breaks fetch()-based logout callers.
 export async function POST() {
   try {
     const supabase = await createClient();
@@ -10,11 +13,12 @@ export async function POST() {
       return NextResponse.json({ error: error.message }, { status: 400 });
     }
 
-    const response = NextResponse.redirect(new URL("/login", process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000"));
-    
-    // Clear cookies explicitly if needed, but signOut does this on the supabase client side.
-    return response;
+    return NextResponse.json(
+      { message: "Logged out successfully", redirectTo: "/login" },
+      { status: 200 }
+    );
   } catch (error: any) {
     return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }
 }
+
