@@ -43,16 +43,16 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Failed to create user in auth" }, { status: 500 });
     }
 
-    // 2. Use admin client to insert into public.users to bypass RLS initially
+    // 2. Use admin client to upsert into public.users to bypass RLS initially (handles trigger conflict gracefully)
     const adminSupabase = await createAdminClient();
-    const { error: dbError } = await adminSupabase.from("users").insert({
+    const { error: dbError } = await adminSupabase.from("users").upsert({
       id: authUser.id,
       full_name,
       email,
       phone: phone || null,
       role,
       is_verified: false,
-    });
+    }, { onConflict: "id" });
 
     if (dbError) {
       // Clean up the auth user if public table insertion fails
@@ -60,13 +60,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Failed to save user profile: " + dbError.message }, { status: 500 });
     }
 
-    // 3. If role is agent, create an agent profile
+    // 3. If role is agent, upsert the agent profile
     if (role === "agent") {
-      const { error: agentError } = await adminSupabase.from("agent_profiles").insert({
+      const { error: agentError } = await adminSupabase.from("agent_profiles").upsert({
         user_id: authUser.id,
         experience_years: 0,
         rating: 5.0,
-      });
+      }, { onConflict: "user_id" });
 
       if (agentError) {
         // Rollback
