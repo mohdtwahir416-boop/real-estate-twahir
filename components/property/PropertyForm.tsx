@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Plus, Trash2, Home, MapPin, Sparkles, Building2, Upload } from "lucide-react";
 import { cn } from "@/lib/utils";
+import ImageUploader from "./ImageUploader";
 
 interface PropertyFormProps {
   initialData?: any;
@@ -391,8 +392,42 @@ export default function PropertyForm({ initialData, isEdit = false }: PropertyFo
         </div>
       </section>
 
+      {isEdit && (
+        <section className="space-y-4 pt-4 border-t border-gray-100">
+          <ImageUploader propertyId={initialData.id} />
+        </section>
+      )}
+
       {/* Actions */}
-      <div className="flex gap-4 justify-end pt-6 border-t border-gray-100">
+      <div className="flex gap-4 justify-end pt-6 border-t border-gray-100 items-center">
+        {isEdit && (
+          <button
+            type="button"
+            onClick={async () => {
+              if (confirm("Are you sure you want to delete this property listing? This action cannot be undone.")) {
+                setLoading(true);
+                try {
+                  const res = await fetch(`/api/v1/properties/${initialData.id}`, {
+                    method: "DELETE",
+                  });
+                  const data = await res.json();
+                  if (!res.ok) throw new Error(data.error || "Failed to delete property");
+                  router.push("/agent/listings");
+                  router.refresh();
+                } catch (err: any) {
+                  setError(err.message);
+                } finally {
+                  setLoading(false);
+                }
+              }
+            }}
+            disabled={loading}
+            className="btn bg-red-600 hover:bg-red-700 text-white btn-lg mr-auto flex items-center gap-1.5"
+          >
+            <Trash2 className="w-4 h-4" />
+            Delete Listing
+          </button>
+        )}
         <button
           type="button"
           onClick={() => router.back()}

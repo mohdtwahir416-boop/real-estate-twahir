@@ -42,6 +42,15 @@ export function rateLimit(
   { limit, windowMs }: RateLimitOptions
 ): RateLimitResult {
   const now = Date.now();
+  
+  if (process.env.NODE_ENV === "development") {
+    return {
+      success: true,
+      remaining: limit,
+      resetAt: new Date(now + windowMs).toISOString(),
+    };
+  }
+
   const entry = store.get(key);
 
   if (!entry || now > entry.resetAt) {

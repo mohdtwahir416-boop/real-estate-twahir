@@ -3,6 +3,7 @@ import Link from "next/link";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PropertyGallery from "@/components/property/PropertyGallery";
+import InquiryForm from "@/components/property/InquiryForm";
 import { createClient } from "@/lib/supabase/server";
 import { MapPin, Phone, Mail, Award, Calendar, ShieldCheck, MessageSquare, Send } from "lucide-react";
 import { formatPrice, formatDate, getPropertyTypeLabel, getListingTypeLabel } from "@/lib/utils";
@@ -228,45 +229,7 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
                 <p className="text-xs text-gray-500">Interested in this property? Leave a message and the agent will get back to you.</p>
 
                 {dbUser ? (
-                  <form
-                    action={async (formData) => {
-                      "use server";
-                      const message = formData.get("message") as string;
-                      if (!message) return;
-
-                      const supabaseServer = await createClient();
-                      
-                      // Submit inquiry
-                      const { error: inquiryError } = await supabaseServer
-                        .from("inquiries")
-                        .insert({
-                          user_id: dbUser.id,
-                          property_id: id,
-                          agent_id: property.agent_id,
-                          message,
-                        });
-
-                      if (inquiryError) {
-                        console.error("Failed to submit inquiry:", inquiryError.message);
-                      }
-                    }}
-                    className="space-y-3"
-                  >
-                    <div>
-                      <label htmlFor="inquiry-message" className="sr-only">Message</label>
-                      <textarea
-                        id="inquiry-message"
-                        name="message"
-                        rows={4}
-                        required
-                        className="input text-sm h-auto resize-none"
-                        placeholder="Hello, I am interested in this property and would like to arrange a callback."
-                      />
-                    </div>
-                    <button type="submit" className="btn btn-primary w-full flex items-center justify-center gap-2">
-                      <Send className="w-4 h-4" /> Send Message
-                    </button>
-                  </form>
+                  <InquiryForm propertyId={id} />
                 ) : (
                   <div className="p-4 bg-gray-50 rounded-lg text-center border border-dashed border-gray-200">
                     <p className="text-xs text-gray-500 mb-3">You must be signed in to send inquiries.</p>
