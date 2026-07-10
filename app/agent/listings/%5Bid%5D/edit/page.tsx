@@ -5,7 +5,7 @@ import PropertyForm from "@/components/property/PropertyForm";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = {
-  title: "Edit Property — Twahir",
+  title: "Edit Property — Quantum Real Estate",
 };
 
 export default async function EditListingPage({ params }: { params: Promise<{ id: string }> }) {

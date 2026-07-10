@@ -10,9 +10,9 @@
  *   NEXT_PUBLIC_APP_URL — base URL of the app (e.g. https://twahir.com)
  */
 
-const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Twahir";
+const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Quantum Real Estate";
 const APP_URL = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
-const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || `noreply@twahir.com`;
+const FROM_EMAIL = process.env.RESEND_FROM_EMAIL || `noreply@quantumstudio416.com`;
 
 // Lazy-load Resend so builds don't fail if RESEND_API_KEY is not set
 async function getResend() {

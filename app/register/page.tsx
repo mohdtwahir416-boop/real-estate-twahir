@@ -62,15 +62,15 @@ export default function RegisterPage() {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 mb-8" aria-label="Twahir home">
-            <div className="w-9 h-9 rounded-lg bg-accent-gradient flex items-center justify-center">
+          <Link href="/" className="flex items-center gap-2 mb-8" aria-label="Quantum Real Estate home">
+            <div className="w-9 h-9 rounded-xl bg-accent-gradient flex items-center justify-center">
               <Building2 className="w-5 h-5 text-white" aria-hidden="true" />
             </div>
-            <span className="font-heading font-700 text-xl text-primary-500">Twahir</span>
+            <span className="font-heading font-700 text-xl text-primary-600">Quantum RE</span>
           </Link>
 
           <h1 className="text-3xl font-heading font-700 text-gray-900 mb-2">Create an account</h1>
-          <p className="text-gray-500 mb-6">Join Twahir to list properties, manage inquiries, or save favorites.</p>
+          <p className="text-gray-500 mb-6">Join Quantum Real Estate to list properties, manage inquiries, or save favorites.</p>
 
           {error && (
             <div className="p-4 mb-4 text-sm text-error bg-red-50 rounded-lg border border-red-100" role="alert">
@@ -225,11 +225,11 @@ export default function RegisterPage() {
           <div className="absolute top-1/4 -left-10 w-72 h-72 bg-white rounded-full blur-3xl" />
           <div className="absolute bottom-1/4 -right-10 w-64 h-64 bg-accent-400 rounded-full blur-3xl" />
         </div>
-        <div className="relative text-white text-center max-w-xs">
-          <ShieldCheck className="w-20 h-20 mx-auto mb-6 opacity-90 animate-float" />
-          <h2 className="text-2xl font-heading font-700 mb-3">Verified Experience</h2>
-          <p className="text-white/70 text-sm leading-relaxed">
-            Create listings, bookmark properties, send direct messages, and complete transactions securely on Twahir.
+        <div className="relative text-primary-900 text-center max-w-xs">
+          <ShieldCheck className="w-20 h-20 mx-auto mb-6 text-primary-600 animate-float" />
+          <h2 className="text-2xl font-heading font-700 mb-3 text-primary-900">Verified Experience</h2>
+          <p className="text-primary-700/80 text-sm leading-relaxed">
+            Create listings, bookmark properties, send direct messages, and complete transactions securely on Quantum Real Estate.
           </p>
         </div>
       </div>

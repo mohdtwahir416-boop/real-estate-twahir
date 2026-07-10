@@ -36,11 +36,11 @@ export default function ForgotPasswordPage() {
       <div className="w-full max-w-md card p-8 bg-white">
         {/* Logo */}
         <div className="flex flex-col items-center text-center mb-8">
-          <Link href="/" className="flex items-center gap-2 mb-4" aria-label="Twahir home">
-            <div className="w-9 h-9 rounded-lg bg-accent-gradient flex items-center justify-center">
+          <Link href="/" className="flex items-center gap-2 mb-4" aria-label="Quantum Real Estate home">
+            <div className="w-9 h-9 rounded-xl bg-accent-gradient flex items-center justify-center">
               <Building2 className="w-5 h-5 text-white" aria-hidden="true" />
             </div>
-            <span className="font-heading font-700 text-xl text-primary-500">Twahir</span>
+            <span className="font-heading font-700 text-xl text-primary-500">Quantum RE</span>
           </Link>
           <h1 className="text-2xl font-heading font-700 text-gray-900 mb-1">Forgot password?</h1>
           <p className="text-gray-500 text-sm">

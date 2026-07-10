@@ -91,11 +91,11 @@ export default function LoginForm() {
       <div className="flex-1 flex items-center justify-center p-8">
         <div className="w-full max-w-md">
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 mb-8" aria-label="Twahir home">
-            <div className="w-9 h-9 rounded-lg bg-accent-gradient flex items-center justify-center">
-              <Building2 className="w-5 h-5 text-white" aria-hidden="true" />
+          <Link href="/" className="flex items-center gap-2 mb-8" aria-label="Quantum Real Estate home">
+            <div className="w-9 h-9 rounded-xl bg-accent-gradient flex items-center justify-center">
+              <Building2 className="w-5 h-5 text-white" />
             </div>
-            <span className="font-heading font-700 text-xl text-primary-500">Twahir</span>
+            <span className="font-heading font-700 text-xl text-primary-600">Quantum RE</span>
           </Link>
 
           <h1 className="text-3xl font-heading font-700 text-gray-900 mb-2">Welcome back</h1>
@@ -238,10 +238,10 @@ export default function LoginForm() {
           <div className="absolute top-1/4 -left-10 w-72 h-72 bg-white rounded-full blur-3xl" />
           <div className="absolute bottom-1/4 -right-10 w-64 h-64 bg-accent-400 rounded-full blur-3xl" />
         </div>
-        <div className="relative text-white text-center max-w-xs">
-          <Building2 className="w-20 h-20 mx-auto mb-6 opacity-90 animate-float" />
-          <h2 className="text-2xl font-heading font-700 mb-3">Find Your Dream Property</h2>
-          <p className="text-white/70 text-sm leading-relaxed">
+        <div className="relative text-primary-900 text-center max-w-xs">
+          <Building2 className="w-20 h-20 mx-auto mb-6 text-primary-600 animate-float" />
+          <h2 className="text-2xl font-heading font-700 mb-3 text-primary-900">Find Your Dream Property</h2>
+          <p className="text-primary-700/80 text-sm leading-relaxed">
             Access thousands of verified listings, connect with expert agents, and discover your perfect home.
           </p>
           <div className="mt-8 space-y-3">
@@ -250,9 +250,9 @@ export default function LoginForm() {
               { Icon: MapPin, text: "Interactive map view" },
               { Icon: Shield, text: "Verified listings only" },
             ].map(({ Icon, text }) => (
-              <div key={text} className="flex items-center gap-3 glass-primary rounded-lg px-4 py-2.5">
-                <Icon className="w-4 h-4 text-accent-400" />
-                <span className="text-sm text-white/80">{text}</span>
+              <div key={text} className="flex items-center gap-3 bg-white/80 border border-primary-100 rounded-lg px-4 py-2.5">
+                <Icon className="w-4 h-4 text-primary-500" />
+                <span className="text-sm text-primary-800">{text}</span>
               </div>
             ))}
           </div>

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { ThemeProvider } from "@/lib/theme-context";
 
 export const metadata: Metadata = {
   title: {
-    default: "Twahir — Find Your Perfect Property",
-    template: "%s | Twahir Real Estate",
+    default: "Quantum Real Estate — Find Your Perfect Property",
+    template: "%s | Quantum Real Estate",
   },
   description:
     "Discover residential and commercial properties for sale and rent. Advanced search, interactive maps, and verified listings — all in one place.",
@@ -15,21 +16,21 @@ export const metadata: Metadata = {
     "apartments",
     "villas",
     "commercial property",
-    "Twahir",
+    "Quantum Real Estate",
   ],
-  authors: [{ name: "Twahir" }],
-  creator: "Twahir",
+  authors: [{ name: "Quantum Real Estate" }],
+  creator: "Quantum Real Estate",
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Twahir — Find Your Perfect Property",
+    title: "Quantum Real Estate — Find Your Perfect Property",
     description:
       "Discover residential and commercial properties for sale and rent.",
-    siteName: "Twahir Real Estate",
+    siteName: "Quantum Real Estate",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Twahir — Find Your Perfect Property",
+    title: "Quantum Real Estate — Find Your Perfect Property",
     description:
       "Discover residential and commercial properties for sale and rent.",
   },
@@ -58,13 +59,9 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
         />
-        <link
-          href="https://api.mapbox.com/mapbox-gl-js/v3.3.0/mapbox-gl.css"
-          rel="stylesheet"
-        />
       </head>
       <body className="antialiased">
-        {children}
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

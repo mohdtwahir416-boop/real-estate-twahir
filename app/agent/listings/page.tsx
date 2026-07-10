@@ -10,8 +10,8 @@ import { createClient } from "@/lib/supabase/server";
 import { formatPrice, getPropertyTypeLabel, formatDate } from "@/lib/utils";
 
 export const metadata = {
-  title: "My Listings — Twahir Agent",
-  description: "Manage your property listings on Twahir.",
+  title: "My Listings — Quantum Real Estate Agent",
+  description: "Manage your property listings on Quantum Real Estate.",
 };
 
 const STATUS_STYLES: Record<string, { label: string; className: string; Icon: React.ElementType }> = {
@@ -150,7 +150,7 @@ export default async function AgentListingsPage() {
                       const primaryImage = property.images?.find((i: any) => i.is_primary)?.image_url
                         ?? property.images?.[0]?.image_url;
                       const statusInfo = STATUS_STYLES[property.status] ?? STATUS_STYLES.pending;
-                      const StatusIcon = statusInfo.Icon;
+                      const StatusIcon = statusInfo.Icon as any;
 
                       return (
                         <tr key={property.id} className="hover:bg-gray-50/50 transition-colors">

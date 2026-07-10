@@ -7,7 +7,7 @@ import { formatPrice } from "@/lib/utils";
 import MapWrapper from "@/components/property/MapWrapper";
 
 export const metadata = {
-  title: "Interactive Map View — Twahir",
+  title: "Interactive Map View — Quantum Real Estate",
 };
 
 export default async function MapPage() {

@@ -108,13 +108,13 @@ export default function MapboxMap({
   return (
     <div
       style={{ height }}
-      className="w-full relative overflow-hidden bg-slate-900 border border-gray-100 rounded-xl flex flex-col items-center justify-center select-none"
+      className="w-full relative overflow-hidden bg-[#eef1f8] border border-gray-200 rounded-xl flex flex-col items-center justify-center select-none"
     >
       {/* Map Grid Background */}
       <div
-        className="absolute inset-0 opacity-20"
+        className="absolute inset-0 opacity-40"
         style={{
-          backgroundImage: "radial-gradient(circle, #3B82F6 1px, transparent 1px), linear-gradient(to right, rgba(59, 130, 246, 0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(59, 130, 246, 0.1) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(circle, rgba(0, 151, 167, 0.15) 1px, transparent 1px), linear-gradient(to right, rgba(0, 151, 167, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 151, 167, 0.04) 1px, transparent 1px)",
           backgroundSize: `${viewport.zoom * 8}px ${viewport.zoom * 8}px, ${viewport.zoom * 40}px ${viewport.zoom * 40}px, ${viewport.zoom * 40}px ${viewport.zoom * 40}px`,
           backgroundPosition: "center",
           transition: "background-size 0.2s ease",
@@ -267,8 +267,8 @@ export default function MapboxMap({
       </div>
 
       {/* Info Status Bar */}
-      <div className="absolute bottom-4 left-4 z-10 glass border border-white/10 px-3 py-1.5 rounded-lg text-white/80 text-[10px] flex items-center gap-1.5 max-w-xs shadow-md">
-        <Info className="w-3.5 h-3.5 shrink-0 text-accent-400" />
+      <div className="absolute bottom-4 left-4 z-10 card border border-gray-200/50 px-3 py-1.5 rounded-lg text-gray-700 text-[10px] flex items-center gap-1.5 max-w-xs shadow-md">
+        <Info className="w-3.5 h-3.5 shrink-0 text-primary-600" />
         <span className="truncate">
           {pickerMode
             ? `Picker: Lat ${formatCoord(pickerLatitude)} · Lng ${formatCoord(pickerLongitude)}`

@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/utils";
 
 export const metadata = {
-  title: "Admin Control Center — Twahir",
+  title: "Admin Control Center — Quantum Real Estate",
 };
 
 export default async function AdminDashboardPage() {

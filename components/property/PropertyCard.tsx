@@ -4,6 +4,8 @@ import Link from "next/link";
 import { MapPin, Building2, Heart } from "lucide-react";
 import { cn, formatPrice } from "@/lib/utils";
 
+import TiltContainer from "@/components/ui/TiltContainer";
+
 interface PropertyCardProps {
   property: {
     id: string;
@@ -34,7 +36,8 @@ export default function PropertyCard({ property, isFavorite = false, onFavoriteT
     property.images?.[0]?.image_url;
 
   return (
-    <div className="card card-interactive group relative">
+    <TiltContainer className="w-full h-full">
+      <div className="card card-interactive group relative w-full h-full">
       {/* Top Media Bar */}
       <div className="relative h-52 bg-gray-100 overflow-hidden">
         <Link href={`/properties/${property.id}`} className="block w-full h-full">
@@ -124,5 +127,6 @@ export default function PropertyCard({ property, isFavorite = false, onFavoriteT
         </div>
       </div>
     </div>
+  </TiltContainer>
   );
 }

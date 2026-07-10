@@ -1,4 +1,4 @@
-// ─── TypeScript Types for Twahir Lean v1 ─────────────────────
+// ─── TypeScript Types for Quantum Real Estate Lean v1 ─────────────────────
 
 // ── Enums ──────────────────────────────────────────────────
 export type UserRole = "admin" | "agent" | "user";

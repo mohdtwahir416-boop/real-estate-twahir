@@ -65,7 +65,7 @@ export default function PropertyGallery({ images = [] }: PropertyGalleryProps) {
             </button>
 
             {/* Counter Badge */}
-            <div className="absolute bottom-4 right-4 px-3 py-1 rounded-pill bg-black/60 backdrop-blur-sm text-xs font-semibold text-white">
+            <div className="absolute bottom-4 right-4 px-3 py-1 rounded-pill bg-white/80 border border-gray-200/50 backdrop-blur-sm text-xs font-semibold text-gray-800 shadow-sm">
               {activeIndex + 1} / {images.length}
             </div>
           </>

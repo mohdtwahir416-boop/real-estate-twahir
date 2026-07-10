@@ -3,9 +3,9 @@ import type { Metadata } from "next";
 import LoginForm from "./LoginForm";
 
 export const metadata: Metadata = {
-  title: "Login — Twahir",
+  title: "Login — Quantum Real Estate",
   description:
-    "Sign in to your Twahir account to access your dashboard, saved properties, and more.",
+    "Sign in to your Quantum Real Estate account to access your dashboard, saved properties, and more.",
 };
 
 export default function LoginPage() {

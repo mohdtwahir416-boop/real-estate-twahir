@@ -6,11 +6,12 @@ import PropertyGallery from "@/components/property/PropertyGallery";
 import InquiryForm from "@/components/property/InquiryForm";
 import MortgageCalculator from "@/components/property/MortgageCalculator";
 import { createClient } from "@/lib/supabase/server";
+import Property3DWrapper from "@/components/property/Property3DWrapper";
 import { MapPin, Phone, Mail, Award, Calendar, ShieldCheck, MessageSquare, Send } from "lucide-react";
 import { formatPrice, formatDate, getPropertyTypeLabel, getListingTypeLabel } from "@/lib/utils";
 
 export const metadata = {
-  title: "Property Details — Twahir",
+  title: "Property Details — Quantum Real Estate",
 };
 
 export default async function PropertyDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -103,6 +104,9 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
               <div className="card p-4 bg-white">
                 <PropertyGallery images={property.images as any[]} />
               </div>
+
+              {/* 3D Virtual Tour Viewer */}
+              <Property3DWrapper propertyType={property.property_type} />
 
               {/* Quick stats grid */}
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4" role="list">

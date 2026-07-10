@@ -56,7 +56,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
       await adminSupabase.from("notifications").insert({
         user_id: id,
         title: "Account Verified",
-        message: "Your Twahir account has been verified by the administrator.",
+        message: "Your Quantum Real Estate account has been verified by the administrator.",
         type: "success",
       });
     }

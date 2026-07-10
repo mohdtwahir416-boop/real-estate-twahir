@@ -4,7 +4,7 @@ export async function GET() {
   return NextResponse.json(
     {
       status: "ok",
-      service: "twahir-api",
+      service: "quantum-real-estate-api",
       version: "1.0.0",
       timestamp: new Date().toISOString(),
       environment: process.env.NODE_ENV,

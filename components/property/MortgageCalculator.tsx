@@ -117,23 +117,22 @@ export default function MortgageCalculator({ propertyPrice }: MortgageCalculator
         </div>
       </div>
 
-      {/* Results */}
-      <div className="pt-4 border-t border-gray-100/10 space-y-3">
-        <div className="flex justify-between items-center bg-[#0D0D0D] p-3 rounded-lg border border-gray-200/5">
-          <span className="text-xs text-gray-400 font-medium">Estimated EMI</span>
-          <span className="text-lg font-heading font-700 text-primary-500">
+      <div className="pt-4 border-t border-gray-200/50 space-y-3">
+        <div className="flex justify-between items-center bg-primary-50 p-3 rounded-lg border border-primary-100/50">
+          <span className="text-xs text-primary-800 font-medium">Estimated EMI</span>
+          <span className="text-lg font-heading font-700 text-primary-600">
             {formatPrice(monthlyPayment, "INR", true)}/mo
           </span>
         </div>
 
         <div className="grid grid-cols-2 gap-2 text-center text-xs">
-          <div className="bg-[#121212] p-2.5 rounded-lg border border-gray-200/5">
-            <span className="text-gray-400 block mb-0.5">Principal Loan</span>
-            <span className="font-semibold text-white">{formatPrice(loanAmount, "INR", true)}</span>
+          <div className="bg-gray-50 p-2.5 rounded-lg border border-gray-200/50">
+            <span className="text-gray-500 block mb-0.5">Principal Loan</span>
+            <span className="font-semibold text-gray-900">{formatPrice(loanAmount, "INR", true)}</span>
           </div>
-          <div className="bg-[#121212] p-2.5 rounded-lg border border-gray-200/5">
-            <span className="text-gray-400 block mb-0.5">Total Interest</span>
-            <span className="font-semibold text-white">{formatPrice(totalInterest, "INR", true)}</span>
+          <div className="bg-gray-50 p-2.5 rounded-lg border border-gray-200/50">
+            <span className="text-gray-500 block mb-0.5">Total Interest</span>
+            <span className="font-semibold text-gray-900">{formatPrice(totalInterest, "INR", true)}</span>
           </div>
         </div>
       </div>

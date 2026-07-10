@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatPrice } from "@/lib/utils";
 
 export const metadata = {
-  title: "Buyer Dashboard — Twahir",
+  title: "Buyer Dashboard — Quantum Real Estate",
 };
 
 export default async function BuyerDashboardPage() {

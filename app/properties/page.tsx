@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 import { Search, MapPin, SlidersHorizontal, Grid, Map } from "lucide-react";
 
 export const metadata = {
-  title: "Search Properties — Twahir",
+  title: "Search Properties — Quantum Real Estate",
   description: "Browse verified residential and commercial properties for sale and rent.",
 };
 
@@ -116,10 +116,10 @@ export default async function PropertiesPage({
 
       <main className="min-h-screen bg-background pt-[var(--header-height)]">
         {/* Search header banner */}
-        <div className="bg-primary-900 py-10 text-white">
+        <div className="bg-gray-100 py-10 text-gray-900 border-b border-gray-200/50">
           <div className="container">
             <h1 className="text-3xl font-heading font-700 mb-2">Search Properties</h1>
-            <p className="text-white/60 text-sm">Find your perfect apartment, villa, commercial space or plot.</p>
+            <p className="text-gray-500 text-sm">Find your perfect apartment, villa, commercial space or plot.</p>
           </div>
         </div>
 

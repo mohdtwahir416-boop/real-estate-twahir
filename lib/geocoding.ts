@@ -61,7 +61,7 @@ export async function geocode(query: string): Promise<GeocodeResult | null> {
     
     const response = await fetch(url, {
       headers: {
-        "User-Agent": "TwahirRealEstatePlatform/1.0 (contact@twahir.com)",
+        "User-Agent": "QuantumRealEstatePlatform/1.0 (quantumstudio416@gmail.com)",
       },
     });
 
@@ -119,7 +119,7 @@ export async function reverseGeocode(
     const url = `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`;
     const response = await fetch(url, {
       headers: {
-        "User-Agent": "TwahirRealEstatePlatform/1.0 (contact@twahir.com)",
+        "User-Agent": "QuantumRealEstatePlatform/1.0 (quantumstudio416@gmail.com)",
       },
     });
 

@@ -6,7 +6,7 @@ import Footer from "@/components/layout/Footer";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata = {
-  title: "Agent Dashboard — Twahir",
+  title: "Agent Dashboard — Quantum Real Estate",
 };
 
 export default async function AgentDashboardPage() {
