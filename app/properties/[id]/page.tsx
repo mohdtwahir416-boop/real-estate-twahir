@@ -4,6 +4,7 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PropertyGallery from "@/components/property/PropertyGallery";
 import InquiryForm from "@/components/property/InquiryForm";
+import MortgageCalculator from "@/components/property/MortgageCalculator";
 import { createClient } from "@/lib/supabase/server";
 import { MapPin, Phone, Mail, Award, Calendar, ShieldCheck, MessageSquare, Send } from "lucide-react";
 import { formatPrice, formatDate, getPropertyTypeLabel, getListingTypeLabel } from "@/lib/utils";
@@ -239,6 +240,9 @@ export default async function PropertyDetailPage({ params }: { params: Promise<{
                   </div>
                 )}
               </div>
+
+              {/* Mortgage Calculator Widget */}
+              <MortgageCalculator propertyPrice={property.price} />
             </div>
           </div>
         </div>

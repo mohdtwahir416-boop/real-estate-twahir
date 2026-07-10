@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { Menu, X, Search, Heart, Bell, User, LogOut, ChevronDown, Building2 } from "lucide-react";
+import { Menu, X, Search, Heart, Bell, User, LogOut, ChevronDown, Building2, Home, Map } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface NavbarProps {
@@ -19,12 +19,21 @@ export default function Navbar({ user }: NavbarProps) {
   const [isScrolled, setIsScrolled]       = useState(false);
   const [isMobileOpen, setIsMobileOpen]   = useState(false);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [glowActive, setGlowActive]       = useState(true);
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    if (glowActive) {
+      document.documentElement.classList.add("glow-teal");
+    } else {
+      document.documentElement.classList.remove("glow-teal");
+    }
+  }, [glowActive]);
 
   const navLinks = [
     { href: "/properties",        label: "Browse Properties" },
@@ -41,8 +50,9 @@ export default function Navbar({ user }: NavbarProps) {
   };
 
   return (
-    <header
-      className={cn(
+    <>
+      <header
+        className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
         isScrolled
           ? "glass border-b border-white/20 shadow-glass"
@@ -94,6 +104,21 @@ export default function Navbar({ user }: NavbarProps) {
 
           {/* Desktop Actions */}
           <div className="hidden md:flex items-center gap-3">
+            {/* Neumorphic Glow Toggle Switch */}
+            <div className="flex items-center gap-2 mr-3">
+              <span className="text-[10px] uppercase font-bold text-gray-400">Glow Accent</span>
+              <button 
+                onClick={() => setGlowActive(!glowActive)}
+                className="w-10 h-5 rounded-full bg-[#121212] p-0.5 flex items-center cursor-pointer shadow-[inset_2px_2px_4px_#050505,inset_-2px_-2px_4px_#1f1f1f] border border-white/5"
+                aria-label="Toggle Glow Theme"
+              >
+                <div className={cn(
+                  "w-3.5 h-3.5 rounded-full transition-all duration-300 shadow-[1px_1px_3px_#050505,-1px_-1px_3px_#1f1f1f]",
+                  glowActive ? "bg-[#00BCD4] translate-x-5" : "bg-gray-600 translate-x-0"
+                )} />
+              </button>
+            </div>
+
             {user ? (
               <>
                 {/* Favorites */}
@@ -268,5 +293,30 @@ export default function Navbar({ user }: NavbarProps) {
         />
       )}
     </header>
+
+      {/* Neumorphic Mobile Bottom Navigation */}
+      <div className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0D0D0D] border-t border-white/5 py-2 px-4 flex justify-around items-center shadow-[0_-8px_16px_#050505]">
+        <Link href="/" className="flex flex-col items-center p-2 rounded-xl text-gray-400 active:text-[#00BCD4] hover:text-[#00BCD4] transition-all bg-[#121212] shadow-[4px_4px_8px_#050505,-4px_-4px_8px_#1f1f1f] border border-white/5 min-w-[60px]">
+          <Home className="w-4.5 h-4.5" />
+          <span className="text-[9px] mt-1 font-semibold uppercase">Home</span>
+        </Link>
+        <Link href="/properties" className="flex flex-col items-center p-2 rounded-xl text-gray-400 active:text-[#00BCD4] hover:text-[#00BCD4] transition-all bg-[#121212] shadow-[4px_4px_8px_#050505,-4px_-4px_8px_#1f1f1f] border border-white/5 min-w-[60px]">
+          <Search className="w-4.5 h-4.5" />
+          <span className="text-[9px] mt-1 font-semibold uppercase">Search</span>
+        </Link>
+        <Link href="/map" className="flex flex-col items-center p-2 rounded-xl text-gray-400 active:text-[#00BCD4] hover:text-[#00BCD4] transition-all bg-[#121212] shadow-[4px_4px_8px_#050505,-4px_-4px_8px_#1f1f1f] border border-white/5 min-w-[60px]">
+          <Map className="w-4.5 h-4.5" />
+          <span className="text-[9px] mt-1 font-semibold uppercase">Map</span>
+        </Link>
+        <Link href="/favorites" className="flex flex-col items-center p-2 rounded-xl text-gray-400 active:text-[#00BCD4] hover:text-[#00BCD4] transition-all bg-[#121212] shadow-[4px_4px_8px_#050505,-4px_-4px_8px_#1f1f1f] border border-white/5 min-w-[60px]">
+          <Heart className="w-4.5 h-4.5" />
+          <span className="text-[9px] mt-1 font-semibold uppercase">Favs</span>
+        </Link>
+        <Link href={getDashboardLink()} className="flex flex-col items-center p-2 rounded-xl text-gray-400 active:text-[#00BCD4] hover:text-[#00BCD4] transition-all bg-[#121212] shadow-[4px_4px_8px_#050505,-4px_-4px_8px_#1f1f1f] border border-white/5 min-w-[60px]">
+          <User className="w-4.5 h-4.5" />
+          <span className="text-[9px] mt-1 font-semibold uppercase">Profile</span>
+        </Link>
+      </div>
+    </>
   );
 }

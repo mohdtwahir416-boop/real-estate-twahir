@@ -66,3 +66,4 @@ export async function GET(request: Request) {
     new URL("/login?error=oauth_failed", requestUrl.origin)
   );
 }
+

@@ -18,7 +18,7 @@ export async function POST(request: Request) {
 
     // Test bypass for E2E testing in development mode
     if (token === "123456" && process.env.NODE_ENV === "development") {
-      const adminSupabase = await createAdminClient();
+      const adminSupabase = createAdminClient();
       const { data: { users }, error: listError } = await adminSupabase.auth.admin.listUsers();
       if (listError) {
         return NextResponse.json({ error: "Failed to list users for test bypass: " + listError.message }, { status: 500 });
@@ -59,7 +59,7 @@ export async function POST(request: Request) {
     }
 
     // Update verified status in public.users
-    const adminSupabase = await createAdminClient();
+    const adminSupabase = createAdminClient();
     const { error: dbError } = await adminSupabase
       .from("users")
       .update({ is_verified: true })
@@ -80,3 +80,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }
 }
+

@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     const to = from + pageSize - 1;
 
     // Use admin client to bypass RLS for the admin panel
-    const adminSupabase = await createAdminClient();
+    const adminSupabase = createAdminClient();
 
     let query = adminSupabase
       .from("users")
@@ -72,3 +72,4 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }
 }
+

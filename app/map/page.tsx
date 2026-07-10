@@ -4,6 +4,7 @@ import Footer from "@/components/layout/Footer";
 import { createClient } from "@/lib/supabase/server";
 import { MapPin, Search, List, Home } from "lucide-react";
 import { formatPrice } from "@/lib/utils";
+import MapWrapper from "@/components/property/MapWrapper";
 
 export const metadata = {
   title: "Interactive Map View — Twahir",
@@ -99,30 +100,7 @@ export default async function MapPage() {
 
         {/* Right Side: Interactive Map Grid */}
         <section className="flex-1 bg-gray-100 h-full relative" aria-label="Interactive map">
-          {/* Mapbox Container Placeholder */}
-          <div className="w-full h-full relative flex flex-col items-center justify-center">
-            <div className="absolute inset-0 bg-blue-50/20 opacity-50" style={{
-              backgroundImage: "radial-gradient(circle, #E5E7EB 10%, transparent 11%)",
-              backgroundSize: "12px 12px"
-            }} />
-            
-            {/* Mock pins shown on map */}
-            <div className="absolute top-1/3 left-1/3 p-2 bg-white rounded-lg shadow-md border border-gray-100 flex items-center gap-1.5 animate-float">
-              <MapPin className="w-4 h-4 text-error" />
-              <span className="text-xs font-semibold text-gray-800">₹ 2.5 Cr</span>
-            </div>
-
-            <div className="absolute bottom-1/3 right-1/4 p-2 bg-white rounded-lg shadow-md border border-gray-100 flex items-center gap-1.5 animate-float" style={{ animationDelay: "1s" }}>
-              <MapPin className="w-4 h-4 text-error" />
-              <span className="text-xs font-semibold text-gray-800">₹ 85 L</span>
-            </div>
-
-            <MapPin className="w-12 h-12 text-error shrink-0 animate-bounce" />
-            <h2 className="text-lg font-heading font-700 text-gray-900 mt-2">Mapbox Map Canvas</h2>
-            <p className="text-sm text-gray-500 max-w-sm text-center mt-1 px-4">
-              Displays geo-markers for all available listings side-by-side with descriptions.
-            </p>
-          </div>
+          <MapWrapper properties={properties as any[] || []} />
         </section>
       </main>
     </>

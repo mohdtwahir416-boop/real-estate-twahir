@@ -583,15 +583,15 @@ export default async function LandingPage() {
 
             <ul className="grid grid-cols-1 md:grid-cols-3 gap-6" role="list">
               {testimonials.map((t) => (
-                <li key={t.name} className="glass-dark rounded-2xl p-6">
+                <li key={t.name} className="testimonial-card glass-dark rounded-2xl p-6">
                   {/* Stars */}
-                  <div className="flex gap-1 mb-4" aria-label={`${t.rating} star rating`}>
+                  <div className="stars flex gap-1 mb-4" aria-label={`${t.rating} star rating`}>
                     {Array.from({ length: t.rating }).map((_, i) => (
                       <Star key={i} className="w-4 h-4 fill-yellow-400 text-yellow-400" aria-hidden="true" />
                     ))}
                   </div>
 
-                  <p className="text-white/80 text-sm leading-relaxed mb-6 italic">
+                  <p className="review-text text-sm leading-relaxed mb-6 italic">
                     &ldquo;{t.quote}&rdquo;
                   </p>
 
@@ -601,8 +601,8 @@ export default async function LandingPage() {
                       {t.avatar}
                     </div>
                     <div>
-                      <p className="font-600 text-white text-sm">{t.name}</p>
-                      <p className="text-white/50 text-xs">{t.role} · {t.city}</p>
+                      <p className="reviewer-name font-600 text-white text-sm">{t.name}</p>
+                      <p className="reviewer-role text-xs">{t.role} · {t.city}</p>
                     </div>
                   </div>
                 </li>

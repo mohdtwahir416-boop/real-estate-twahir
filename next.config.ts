@@ -27,6 +27,7 @@ const nextConfig: NextConfig = {
       allowedOrigins: ["localhost:3000"],
     },
   },
+  transpilePackages: ["react-map-gl", "mapbox-gl"],
 };
 
 export default nextConfig;

@@ -78,7 +78,7 @@ export async function POST(request: Request) {
     }
 
     // ── 2. Upsert into public.users via admin client (bypasses RLS) ───────────
-    const adminSupabase = await createAdminClient();
+    const adminSupabase = createAdminClient();
     const { error: dbError } = await adminSupabase.from("users").upsert(
       {
         id: authUser.id,
@@ -139,3 +139,4 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: error.message || "Internal Server Error" }, { status: 500 });
   }
 }
+

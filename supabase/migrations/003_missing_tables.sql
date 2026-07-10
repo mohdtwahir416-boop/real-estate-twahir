@@ -137,8 +137,8 @@ BEGIN
   )
   ON CONFLICT (id) DO UPDATE SET
     full_name = EXCLUDED.full_name,
-    phone = COALESCE(EXCLUDED.phone, public.users.phone),
-    avatar_url = COALESCE(EXCLUDED.avatar_url, public.users.avatar_url);
+    phone = COALESCE(EXCLUDED.phone, users.phone),
+    avatar_url = COALESCE(EXCLUDED.avatar_url, users.avatar_url);
 
   -- If agent, create agent profile
   IF default_role = 'agent'::user_role THEN
@@ -149,7 +149,7 @@ BEGIN
 
   RETURN NEW;
 END;
-$$ LANGUAGE plpgsql SECURITY DEFINER;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
 
 -- Trigger execution
 DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;

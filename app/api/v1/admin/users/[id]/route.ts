@@ -39,7 +39,7 @@ export async function PATCH(request: Request, { params }: { params: Promise<{ id
     }
 
     // Perform write using admin client (bypasses users table policies)
-    const adminSupabase = await createAdminClient();
+    const adminSupabase = createAdminClient();
     const { data: updatedUser, error: updateError } = await adminSupabase
       .from("users")
       .update(updateData)
