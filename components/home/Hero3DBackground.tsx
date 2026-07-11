@@ -2,8 +2,16 @@
 
 import { useRef, useState, useEffect, useMemo } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { OrbitControls, Instances, Instance } from "@react-three/drei";
 import * as THREE from "three";
+
+// Seedable pseudo-random number generator to ensure React component purity
+function createRandom(seed = 42) {
+  let s = seed;
+  return function () {
+    s = (s * 9301 + 49297) % 233280;
+    return s / 233280;
+  };
+}
 
 // ─── Camera Rig for Mouse Parallax ──────────────────────────────────────────
 function CameraRig() {
@@ -12,7 +20,7 @@ function CameraRig() {
   const currentLookAt = useRef(new THREE.Vector3(0, 0, 0));
   const targetLookAt = useRef(new THREE.Vector3(0, 0, 0));
 
-  useFrame((state) => {
+  useFrame(() => {
     // Calculate target camera position based on pointer (-1 to 1)
     // Scale pointer effect for subtle parallax
     const xOffset = pointer.x * 3.5;
@@ -35,14 +43,15 @@ function Particles({ count = 80 }) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const [positions, speeds] = useMemo(() => {
+    const random = createRandom(101);
     const pos = new Float32Array(count * 3);
     const sp = new Float32Array(count);
     for (let i = 0; i < count; i++) {
       // Spread particles across a wide 3D space
-      pos[i * 3] = (Math.random() - 0.5) * 35;
-      pos[i * 3 + 1] = Math.random() * 15 - 2;
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 25;
-      sp[i] = 0.01 + Math.random() * 0.02;
+      pos[i * 3] = (random() - 0.5) * 35;
+      pos[i * 3 + 1] = random() * 15 - 2;
+      pos[i * 3 + 2] = (random() - 0.5) * 25;
+      sp[i] = 0.01 + random() * 0.02;
     }
     return [pos, sp];
   }, [count]);
@@ -90,6 +99,7 @@ interface BuildingData {
   position: [number, number, number];
   scale: [number, number, number];
   color: string;
+  wireframe: boolean;
 }
 
 function CitySkyline() {
@@ -98,6 +108,7 @@ function CitySkyline() {
   const spacing = 3.5;
 
   const buildings = useMemo(() => {
+    const random = createRandom(202);
     const list: BuildingData[] = [];
     let idCounter = 0;
 
@@ -107,23 +118,25 @@ function CitySkyline() {
         if (Math.abs(x - (gridWidth - 1) / 2) < 1 && z < 2) continue;
 
         // Position coordinates
-        const xPos = (x - (gridWidth - 1) / 2) * spacing + (Math.random() - 0.5) * 0.6;
-        const zPos = -z * spacing - 2 + (Math.random() - 0.5) * 0.6;
+        const xPos = (x - (gridWidth - 1) / 2) * spacing + (random() - 0.5) * 0.6;
+        const zPos = -z * spacing - 2 + (random() - 0.5) * 0.6;
 
         // Height builds up towards back rows
         const baseHeight = 1.5 + (gridDepth - z) * 1.8;
-        const scaleY = baseHeight + Math.random() * 3.5;
-        const scaleX = 1.0 + Math.random() * 0.8;
-        const scaleZ = 1.0 + Math.random() * 0.8;
+        const scaleY = baseHeight + random() * 3.5;
+        const scaleX = 1.0 + random() * 0.8;
+        const scaleZ = 1.0 + random() * 0.8;
 
         // Choose between deep primary teal accent or soft secondary teal highlights
-        const color = Math.random() > 0.4 ? "#0097a7" : "#00bcd4";
+        const color = random() > 0.4 ? "#0097a7" : "#00bcd4";
+        const wireframe = random() > 0.85;
 
         list.push({
           id: idCounter++,
           position: [xPos, scaleY / 2 - 2, zPos], // Offset base below camera floor level
           scale: [scaleX, scaleY, scaleZ],
           color,
+          wireframe,
         });
       }
     }
@@ -141,7 +154,7 @@ function CitySkyline() {
             metalness={0.1}
             transparent
             opacity={0.7}
-            wireframe={Math.random() > 0.85} // Add a few wireframe buildings for wire mesh aesthetic
+            wireframe={b.wireframe} // Add a few wireframe buildings for wire mesh aesthetic
           />
         </mesh>
       ))}

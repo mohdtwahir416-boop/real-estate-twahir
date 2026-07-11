@@ -103,31 +103,9 @@ export default function InteractiveMap({ properties }: InteractiveMapProps) {
           );
         })}
 
-        <div className="relative z-20 max-w-md text-center flex flex-col items-center card bg-white p-8 rounded-2xl border border-gray-200/50 shadow-xl text-gray-800">
-          <div className="w-16 h-16 rounded-full bg-primary-50 flex items-center justify-center mb-4 border border-primary-100">
-            <Compass className="w-8 h-8 text-primary-600 animate-spin-slow" />
-          </div>
-          <h2 className="text-xl font-heading font-700 text-gray-900 mb-2">Mapbox Token Required</h2>
-          <p className="text-sm text-gray-500 mb-6 leading-relaxed">
-            The interactive map requires a Mapbox API token. Follow the steps below to initialize live maps:
-          </p>
-          <ol className="text-xs text-left text-gray-600 space-y-2 mb-6 max-w-xs font-sans">
-            <li className="flex gap-2">
-              <span className="w-5 h-5 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 font-bold">1</span>
-              <span>Create an account at <a href="https://mapbox.com" target="_blank" rel="noreferrer" className="underline text-primary-600 font-semibold">mapbox.com</a></span>
-            </li>
-            <li className="flex gap-2">
-              <span className="w-5 h-5 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 font-bold">2</span>
-              <span>Copy your public token from your account dashboard.</span>
-            </li>
-            <li className="flex gap-2">
-              <span className="w-5 h-5 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center shrink-0 font-bold">3</span>
-              <span>Paste it as <code className="bg-gray-100 text-gray-800 px-1 py-0.5 rounded text-[10px]">NEXT_PUBLIC_MAPBOX_TOKEN</code> inside your <code className="text-gray-800 font-mono">.env.local</code>.</span>
-            </li>
-          </ol>
-          <p className="text-[11px] text-gray-400">
-            Click on the floating price markers to inspect property details.
-          </p>
+        <div className="absolute top-4 left-4 z-20 bg-white/90 backdrop-blur-sm px-3.5 py-2 rounded-xl border border-gray-200/50 shadow-lg text-gray-800 flex items-center gap-2">
+          <Compass className="w-4 h-4 text-primary-500 animate-spin-slow" />
+          <span className="text-[11px] font-heading font-700">Interactive Map Preview (Demo Mode)</span>
         </div>
 
         {/* Floating Detail Overlay */}

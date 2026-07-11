@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import {
   Search, MapPin, ArrowRight, Star, Shield, Zap,
   Building2, Home, Warehouse, TreePine, TrendingUp,
-  Users, CheckCircle2, ChevronRight, Play,
+  Users, CheckCircle2, ChevronRight, Play, Heart,
 } from "lucide-react";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
@@ -31,11 +31,33 @@ function PropertyCardSkeleton() {
 }
 
 
+interface PropertyImage {
+  image_url: string;
+  is_primary: boolean;
+  display_order: number;
+}
+
+interface PropertyQueryResult {
+  id: string;
+  title: string;
+  price: number;
+  property_type: string;
+  listing_type: string;
+  status: string;
+  bedrooms: number;
+  bathrooms: number;
+  area_sqft: number;
+  location: { city: string; state: string } | null;
+  images: PropertyImage[];
+}
+
 // ── Featured Properties Section (Server Component) ─────────
 async function FeaturedProperties() {
+  let properties: PropertyQueryResult[] | null = null;
+
   try {
     const supabase = await createClient();
-    const { data: properties } = await supabase
+    const { data } = await supabase
       .from("properties")
       .select(`
         id, title, price, property_type, listing_type, status,
@@ -48,16 +70,35 @@ async function FeaturedProperties() {
       .order("created_at", { ascending: false })
       .limit(6);
 
-    if (!properties || properties.length === 0) {
-      return (
-        <div className="text-center py-12 text-gray-500">
-          <Building2 className="w-12 h-12 mx-auto mb-3 text-gray-300" />
-          <p>Featured listings coming soon.</p>
-        </div>
-      );
-    }
+    properties = data as unknown as PropertyQueryResult[];
+  } catch (error) {
+    console.error("Failed to fetch featured properties:", error);
+  }
 
-    const mapped = properties.map((p: any) => ({
+  if (properties === null) {
+    // Fallback if DB not connected yet
+    return (
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <PropertyCardSkeleton key={i} />
+        ))}
+      </div>
+    );
+  }
+
+  if (properties.length === 0) {
+    return (
+      <div className="text-center py-12 text-gray-500">
+        <Building2 className="w-12 h-12 mx-auto mb-3 text-gray-300" />
+        <p>Featured listings coming soon.</p>
+      </div>
+    );
+  }
+
+  const mapped = properties.map((p) => {
+    const images = p.images || [];
+    const primaryImage = images.find((i) => i.is_primary)?.image_url || images[0]?.image_url || null;
+    return {
       id: p.id,
       title: p.title,
       price: p.price,
@@ -69,29 +110,17 @@ async function FeaturedProperties() {
       bathrooms: p.bathrooms,
       area_sqft: p.area_sqft,
       status: p.status,
-      primary_image:
-        (p.images as any[])?.find((i: any) => i.is_primary)?.image_url ??
-        (p.images as any[])?.[0]?.image_url ??
-        null,
-    }));
+      primary_image: primaryImage,
+    };
+  });
 
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {mapped.map((property) => (
-          <FeaturedPropertyCard key={property.id} property={property} />
-        ))}
-      </div>
-    );
-  } catch {
-    // Fallback if DB not connected yet
-    return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <PropertyCardSkeleton key={i} />
-        ))}
-      </div>
-    );
-  }
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {mapped.map((property) => (
+        <FeaturedPropertyCard key={property.id} property={property} />
+      ))}
+    </div>
+  );
 }
 
 // ── Stats ──────────────────────────────────────────────────
@@ -204,108 +233,126 @@ export default async function LandingPage() {
             aria-hidden="true"
           />
 
-          <div className="container relative z-10 text-center pt-32 pb-20">
-            {/* Tag */}
-            <div className="inline-flex items-center gap-2 bg-primary-50 border border-primary-100 rounded-pill px-4 py-2 mb-8 animate-fade-in-up">
-              <span className="w-2 h-2 bg-primary-400 rounded-full animate-pulse-soft" aria-hidden="true" />
-              <span className="text-sm text-primary-700 font-medium">India&apos;s Fastest Growing Property Platform</span>
-            </div>
-
-            {/* Headline */}
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-heading font-800 text-gray-900 mb-6 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
-              Find Your{" "}
-              <span className="relative inline-block">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-cyan-600">
-                  Perfect
-                </span>
-                <svg className="absolute -bottom-1 left-0 w-full" viewBox="0 0 300 12" aria-hidden="true">
-                  <path d="M2 8 Q75 2 150 8 Q225 14 298 8" stroke="url(#underlineGrad)" strokeWidth="3" fill="none" strokeLinecap="round" />
-                  <defs>
-                    <linearGradient id="underlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                      <stop offset="0%"   stopColor="#0097a7" />
-                      <stop offset="100%" stopColor="#00bcd4" />
-                    </linearGradient>
-                  </defs>
-                </svg>
-              </span>
-              {" "}Property
-            </h1>
-
-            <p className="text-lg md:text-xl text-gray-600 mb-10 max-w-2xl mx-auto animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
-              Discover thousands of verified residential and commercial properties for sale and rent — with interactive maps, detailed listings, and expert agents.
-            </p>
-
-            {/* Search Bar */}
-            <div className="card bg-white p-3 max-w-3xl mx-auto mb-8 animate-fade-in-up shadow-card" style={{ animationDelay: "0.3s" }}>
-              <form
-                action="/properties"
-                method="GET"
-                className="flex flex-col sm:flex-row gap-2"
-                aria-label="Property search"
-              >
-                <div className="flex-1 relative">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" aria-hidden="true" />
-                  <input
-                    id="hero-search"
-                    type="text"
-                    name="query"
-                    placeholder="Search by city, locality, or project..."
-                    className="input pl-10 bg-transparent border-0 focus:ring-0 text-gray-800 placeholder:text-gray-400"
-                    aria-label="Search properties"
-                  />
+          <div className="container relative z-10 pt-32 pb-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center text-center lg:text-left">
+              {/* Left Column: Heading & Search Bar */}
+              <div className="lg:col-span-7 flex flex-col items-center lg:items-start">
+                {/* Tag */}
+                <div className="inline-flex items-center gap-2 bg-primary-50 border border-primary-100 rounded-pill px-4 py-2 mb-8 animate-fade-in-up">
+                  <span className="w-2 h-2 bg-primary-400 rounded-full animate-pulse-soft" aria-hidden="true" />
+                  <span className="text-sm text-primary-700 font-medium">India&apos;s Fastest Growing Property Platform</span>
                 </div>
 
-                <select
-                  name="listing_type"
-                  className="input bg-transparent border-0 sm:border-l border-gray-200 sm:rounded-none text-gray-700 cursor-pointer px-4"
-                  aria-label="Listing type"
-                >
-                  <option value="">Buy or Rent</option>
-                  <option value="sale">Buy</option>
-                  <option value="rent">Rent</option>
-                </select>
+                {/* Headline */}
+                <h1 className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-heading font-800 text-gray-900 mb-6 animate-fade-in-up" style={{ animationDelay: "0.1s" }}>
+                  Find Your{" "}
+                  <span className="relative inline-block">
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-600 to-cyan-600">
+                      Perfect
+                    </span>
+                    <svg className="absolute -bottom-1 left-0 w-full" viewBox="0 0 300 12" aria-hidden="true">
+                      <path d="M2 8 Q75 2 150 8 Q225 14 298 8" stroke="url(#underlineGrad)" strokeWidth="3" fill="none" strokeLinecap="round" />
+                      <defs>
+                        <linearGradient id="underlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                          <stop offset="0%"   stopColor="#0097a7" />
+                          <stop offset="100%" stopColor="#00bcd4" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                  </span>
+                  {" "}Property
+                </h1>
 
-                <select
-                  name="property_type"
-                  className="input bg-transparent border-0 sm:border-l border-gray-200 sm:rounded-none text-gray-700 cursor-pointer px-4"
-                  aria-label="Property type"
-                >
-                  <option value="">Property Type</option>
-                  <option value="apartment">Apartment</option>
-                  <option value="villa">Villa</option>
-                  <option value="plot">Plot</option>
-                  <option value="commercial">Commercial</option>
-                </select>
+                <p className="text-lg text-gray-600 mb-10 max-w-2xl animate-fade-in-up" style={{ animationDelay: "0.2s" }}>
+                  Discover thousands of verified residential and commercial properties for sale and rent — with interactive maps, detailed listings, and expert agents.
+                </p>
 
-                <button
-                  type="submit"
-                  id="hero-search-btn"
-                  className="btn btn-primary flex-shrink-0"
-                  aria-label="Search properties"
-                >
-                  <Search className="w-5 h-5" aria-hidden="true" />
-                  <span>Search</span>
-                </button>
-              </form>
-            </div>
+                {/* Search Bar */}
+                <div className="w-full card bg-white p-3 max-w-3xl mb-8 animate-fade-in-up shadow-card" style={{ animationDelay: "0.3s" }}>
+                  <form
+                    action="/properties"
+                    method="GET"
+                    className="flex flex-col sm:flex-row gap-2"
+                    aria-label="Property search"
+                  >
+                    <div className="flex-1 relative">
+                      <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" aria-hidden="true" />
+                      <input
+                        id="hero-search"
+                        type="text"
+                        name="query"
+                        placeholder="Search by city, locality, or project..."
+                        className="input pl-10 bg-transparent border-0 focus:ring-0 text-gray-800 placeholder:text-gray-400"
+                        aria-label="Search properties"
+                      />
+                    </div>
 
-            {/* Quick Links */}
-            <div className="flex flex-wrap items-center justify-center gap-3 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
-              <span className="text-gray-500 text-sm">Popular:</span>
-              {[
-                { href: "/properties?city=Mumbai",    label: "Mumbai" },
-                { href: "/properties?city=Bangalore", label: "Bangalore" },
-                { href: "/properties?city=Pune",      label: "Pune" },
-                { href: "/properties?city=Delhi",     label: "Delhi" },
-              ].map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3.5 py-1.5 rounded-full transition-all hover:border-primary-400 hover:text-primary-600 shadow-sm"
-                >
-                  {item.label}
-                </Link>
-              ))}
+                    <select
+                      name="listing_type"
+                      className="input bg-transparent border-0 sm:border-l border-gray-200 sm:rounded-none text-gray-700 cursor-pointer px-4"
+                      aria-label="Listing type"
+                    >
+                      <option value="">Buy or Rent</option>
+                      <option value="sale">Buy</option>
+                      <option value="rent">Rent</option>
+                    </select>
+
+                    <select
+                      name="property_type"
+                      className="input bg-transparent border-0 sm:border-l border-gray-200 sm:rounded-none text-gray-700 cursor-pointer px-4"
+                      aria-label="Property type"
+                    >
+                      <option value="">Property Type</option>
+                      <option value="apartment">Apartment</option>
+                      <option value="villa">Villa</option>
+                      <option value="plot">Plot</option>
+                      <option value="commercial">Commercial</option>
+                    </select>
+
+                    <button
+                      type="submit"
+                      id="hero-search-btn"
+                      className="btn btn-primary flex-shrink-0"
+                      aria-label="Search properties"
+                    >
+                      <Search className="w-5 h-5" aria-hidden="true" />
+                      <span>Search</span>
+                    </button>
+                  </form>
+                </div>
+
+                {/* Quick Links */}
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-3 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+                  <span className="text-gray-500 text-sm">Popular:</span>
+                  {[
+                    { href: "/properties?city=Mumbai",    label: "Mumbai" },
+                    { href: "/properties?city=Bangalore", label: "Bangalore" },
+                    { href: "/properties?city=Pune",      label: "Pune" },
+                    { href: "/properties?city=Delhi",     label: "Delhi" },
+                  ].map((item) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3.5 py-1.5 rounded-full transition-all hover:border-primary-400 hover:text-primary-600 shadow-sm"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Column: Hero Image + Property Card */}
+              <div className="lg:col-span-5 relative w-full flex justify-center lg:justify-end mt-12 lg:mt-0 animate-fade-in-up" style={{ animationDelay: "0.4s" }}>
+                <div className="relative w-full max-w-md md:max-w-lg lg:max-w-full aspect-[4/3] rounded-3xl overflow-hidden shadow-2xl border border-white/10 group">
+                  <img
+                    src="/hero-villa.png"
+                    alt="Luxury Villa"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  
+
+                </div>
+              </div>
             </div>
           </div>
 

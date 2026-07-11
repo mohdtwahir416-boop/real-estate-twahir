@@ -27,9 +27,13 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const storedGlow = localStorage.getItem("qre-glow");
     const glow = storedGlow !== "false";
 
-    setGlowActiveState(glow);
     applyGlow(glow);
-    setMounted(true);
+
+    // Defer state updates to avoid synchronous cascading renders inside useEffect
+    setTimeout(() => {
+      setGlowActiveState(glow);
+      setMounted(true);
+    }, 0);
   }, []);
 
   const setGlowActive = (active: boolean) => {
